@@ -1,1 +1,1 @@
-Welcome to the noobs wiki!
+[FAQ/Troubleshooting](https://github.com/raspberrypi/noobs/wiki/FAQ---Troubleshooting)
