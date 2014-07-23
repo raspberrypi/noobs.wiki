@@ -1,1 +1,1 @@
- [How partitioning and booting works for standalone images](../Standalone-partitioning-explained)
+ [How partitioning and booting works for standalone images](Standalone-partitioning-explained)
