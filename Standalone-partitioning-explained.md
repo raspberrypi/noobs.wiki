@@ -12,6 +12,8 @@ Writing an image like [2014-06-20-wheezy-raspbian.img](http://www.raspberrypi.or
 
 Because the partition table (and raw partitions) are copied directly from the .img file to the SD card, it means that the root partition will be the exact size that the .img specifies. This means if your SD card is much larger than the .img file, you'll have a lot of unused space after the end of the root partition. To make use of this unused space you can use a tool like [raspi-config](http://www.raspberrypi.org/documentation/configuration/raspi-config.md) to automatically resize the root partition as large as possible.
 
+### Partition naming
+
 On the Raspberry Pi, the whole SD card is referred to (by Linux) as `/dev/mmcblk0`, the first (boot) partition is referred to as `/dev/mmcblk0p1` and the second (root) partition is referred to as `/dev/mmcblk0p2`.
 (Similarly, if accessing the SD card on a Linux PC using a USB SD card-reader, the whole card _might_ be `/dev/sdb`, the first partition would then be `/dev/sdb1` and the second partition would be `/dev/sdb2`. If you have multiple drives connected to your PC, these names might change to `/dev/sdc`, `/dev/sdc1` & `/dev/sdc2`.)
 
