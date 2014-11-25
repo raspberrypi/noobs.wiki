@@ -42,6 +42,7 @@ If `runinstaller` is present in the kernel command-line, then this must be the f
 The settings are stored on a small auxiliary partition rather than the same `/dev/mmcblk0p1` partition as everything else. This is because of the NOOBS 'prime directive' - "NOOBS never writes to the first FAT partition. FAT partition the first, NOOBS no writee...". By never writing anything to the first partition (after the 'setup mode' has finished), this ensures that the first partition can never become corrupted; and so NOOBS 'recovery mode' will **always** be accessible (to allow OSes to be re-installed), no matter what happens to the rest of the SD card.
 
 This then changes the partitions to:
+
 | Primary partition | Logical partition | Type | Label | Contents |
 | --- | --- | --- | --- | --- |
 | 1 | | FAT | RECOVERY | NOOBS boot files & initramfs, OS recovery images |
