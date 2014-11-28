@@ -4,7 +4,7 @@ The multiple partitions that NOOBS divides your SD card into (at _least_ 5) can 
 
 ## Non-NOOBS partitioning
 
-Before you can understand how NOOBS partitioning works, you need to understand how [standalone partitioning](../Standalone-partitioning-explained) works on the Raspberry Pi, so go and read that page if you haven't already.
+Before you can understand how NOOBS partitioning works, you need to understand how [standalone partitioning](Standalone-partitioning-explained) works on the Raspberry Pi, so go and read that page if you haven't already.
 
 ### More partition naming theory
 
