@@ -73,7 +73,7 @@ For the first example, let's assume that the user is installing just Raspbian. T
 | | 6 | ext4 | root | Raspbian root filesystem |
 | 3 | | ext4 | SETTINGS | NOOBS settings |
 
-If instead we were installing Raspbian *and* ArchLinux then we might end up with ArchLinux's boot partition as `/dev/mmcblk0p5`, ArchLinux's root partition as `/dev/mmcblk0p6`, Raspbian's boot partition as `/dev/mmcblk0p7` and Raspbian's root partition as `/dev/mmcblk0p8`. As both Raspbian's and ArchLinux's `partitions.json` file specify one of their partitions as `want_maximised: true` then we'd end up with two small root partitions and two large-as-possible root partitions. NOOBS never 'wastes' any space on an SD card.
+If instead we were installing Raspbian *and* ArchLinux then we might end up with ArchLinux's boot partition as `/dev/mmcblk0p5`, ArchLinux's root partition as `/dev/mmcblk0p6`, Raspbian's boot partition as `/dev/mmcblk0p7` and Raspbian's root partition as `/dev/mmcblk0p8`. As both Raspbian's and ArchLinux's `partitions.json` file specify one of their partitions as `want_maximised: true` then we'd end up with two small boot partitions and two large-as-possible root partitions. NOOBS never 'wastes' any space on an SD card.
 
 | Primary partition | Logical partition | Type | Label | Contents |
 | --- | --- | --- | --- | --- |
