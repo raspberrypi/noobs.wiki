@@ -1,5 +1,7 @@
 # NOOBS partitioning (and booting) explained
 
+**Note that this was written for NOOBS v1.3.x / v1.4.x and the partition numbering has changed slightly in NOOBS v1.5.x**
+
 The multiple partitions that NOOBS divides your SD card into (at _least_ 5) can be quite overwhelming and confusing. This page will try and explain how it all works, and illustrate how NOOBS differs from the 'traditional' standalone images.
 
 ## Non-NOOBS partitioning
