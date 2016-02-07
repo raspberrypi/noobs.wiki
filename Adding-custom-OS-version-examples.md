@@ -87,7 +87,7 @@ umount /tmp/2
       "partition_size_nominal": 3867,
       "want_maximised": true,
       "mkfs_options": "-O ^huge_file",
-      "uncompressed_tarball_size": 3407
+      "uncompressed_tarball_size": 3133
     }
   ]
 }
