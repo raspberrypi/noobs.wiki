@@ -28,3 +28,7 @@ Use `pwd` and `cat` instead.
 
 ### Can I resize the partitions?
 Yes you can. NOOBs will only look for the correct `mmcblkpX` number. By default all partitions get the same amount of available disk space.
+
+### Change the data partition size at installation
+You need to edit the partions.json file before you install NOOBs.
+It is recommended to therefore [download an old version of a full NOOBs]() to get an example.
