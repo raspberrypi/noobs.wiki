@@ -25,18 +25,16 @@ parted ubuntu-mate-15.10.1-desktop-armhf-raspberry-pi-2.img
 # Then mount the partitions via GUI or command line
 sudo kpartx -av ubuntu-mate-15.10.1-desktop-armhf-raspberry-pi-2.img
 
-# Get the size of the extracted tar archive we created below.
-# Note the values for the uncompressed_tarball_size.
-cd /media/username/
-sudo du PI_BOOT -sh --block-size=1MB
-sudo du PI_ROOT -sh --block-size=1MB
-
 # Pack the files. root/ has to be packed with root user. This takes quite some time.
+# Get the size of the extracted tar archive we create.
+# Note the values for the uncompressed_tarball_size.
 cd /media/username/PI_BOOT
 tar -cpf /tmp/boot.tar .
+ls /tmp/boot.tar -l --block-size=1MB
 xz -9 -e /tmp/boot.tar 
 cd /media/username/PI_ROOT
 sudo tar -cpf /tmp/root.tar . --exclude=proc/* --exclude=sys/* --exclude=dev/pts/*
+ls /tmp/root.tar -l --block-size=1MB
 xz -9 -e /tmp/root.tar 
 
 # Unmount the partitions via gui or command line. Then do:
