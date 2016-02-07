@@ -125,6 +125,13 @@ $ ls /os/Ubuntu_Mate -l
 -rw-rw-r-- 1 username username      2720 Feb  7 09:59 Ubuntu_Mate.png
 ```
 
+## Arch Linux for Pi2
+See [this issue](https://github.com/raspberrypi/noobs/issues/288) for more information.
+
+## Kali Linux
+[Kali Linux](https://www.offensive-security.com/kali-linux-arm-images/) should be able to integrate the same as the Ubuntu Mate image.
+If it works for you, please edit this page and add additional information.
+
 ## Mounting Noobs partitions for debugging
 
 Note:
@@ -132,7 +139,6 @@ To edit the files on Ubuntu you need to [delete the risc os partition table](htt
 ```
 sudo dd if=/dev/zero of=/dev/sdx bs=512 conv=fsync seek=1 count=19
 ```
-
 
 To [mount the first partition](https://github.com/raspberrypi/noobs/issues/293#issuecomment-161753230) via GUI you need to [rename it from `RECOVERY` to something else](https://askubuntu.com/questions/276911/how-to-rename-partitions). Otherwise its hidden.
 
