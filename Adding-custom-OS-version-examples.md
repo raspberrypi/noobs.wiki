@@ -28,11 +28,11 @@ sudo kpartx -av ubuntu-mate-15.10.1-desktop-armhf-raspberry-pi-2.img
 # Pack the files. root/ has to be packed with root user. This takes quite some time.
 # Get the size of the extracted tar archive we create.
 # Note the values for the uncompressed_tarball_size.
-cd /media/username/PI_BOOT
+cd /media/$USER/PI_BOOT
 tar -cpf /tmp/boot.tar .
 ls /tmp/boot.tar -l --block-size=1MB
 xz -9 -e /tmp/boot.tar 
-cd /media/username/PI_ROOT
+cd /media/$USER/PI_ROOT
 sudo tar -cpf /tmp/root.tar . --exclude=proc/* --exclude=sys/* --exclude=dev/pts/*
 ls /tmp/root.tar -l --block-size=1MB
 xz -9 -e /tmp/root.tar 
