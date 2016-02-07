@@ -138,6 +138,7 @@ Note:
 To edit the files on Ubuntu you need to [delete the risc os partition table](https://github.com/raspberrypi/noobs/issues/262):
 ```
 sudo dd if=/dev/zero of=/dev/sdx bs=512 conv=fsync seek=1 count=19
+sudo partprobe /dev/sdx
 ```
 
 To [mount the first partition](https://github.com/raspberrypi/noobs/issues/293#issuecomment-161753230) via GUI you need to [rename it from `RECOVERY` to something else](https://askubuntu.com/questions/276911/how-to-rename-partitions). Otherwise its hidden.
