@@ -105,7 +105,7 @@ umount /tmp/2
   "description": "Ubuntu MATE for the Raspberry Pi 2",
   "url": "https://ubuntu-mate.org/raspberry-pi/",
   "supported_hex_revisions": "1040,1041",
-  "slice_exclude": true
+  "feature_level": 0
 }
 ```
 
