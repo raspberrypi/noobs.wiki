@@ -3,6 +3,8 @@ about adding custom OS to noobs I'd like to share the process of doing it.
 
 As an example we try to add [Ubuntu Mate](https://ubuntu-mate.org/raspberry-pi/) as new OS to raspberry pi, since it was not officially added by the foundation yet.
 
+Before you start you might want to look at the [developer information](https://github.com/raspberrypi/noobs/wiki/Developer-Information) first.
+
 
 ## Ubuntu Mate
 
@@ -129,17 +131,6 @@ See [this issue](https://github.com/raspberrypi/noobs/issues/288) for more infor
 ## Kali Linux
 [Kali Linux](https://www.offensive-security.com/kali-linux-arm-images/) should be able to integrate the same as the Ubuntu Mate image.
 If it works for you, please edit this page and add additional information.
-
-## Mounting Noobs partitions for debugging
-
-Note:
-To edit the files on Ubuntu you need to [delete the risc os partition table](https://github.com/raspberrypi/noobs/issues/262):
-```
-sudo dd if=/dev/zero of=/dev/sdx bs=512 conv=fsync seek=1 count=19
-sudo partprobe /dev/sdx
-```
-
-To [mount the first partition](https://github.com/raspberrypi/noobs/issues/293#issuecomment-161753230) via GUI you need to [rename it from `RECOVERY` to something else](https://askubuntu.com/questions/276911/how-to-rename-partitions). Otherwise its hidden.
 
 ## Other resources:
 * https://downloads.raspberrypi.org/osmc_pi1/os.json (only compatible with Pi1)
