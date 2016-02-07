@@ -32,3 +32,6 @@ Yes you can. NOOBs will only look for the correct `mmcblkpX` number. By default 
 ### Change the data partition size at installation
 You need to edit the partions.json file before you install NOOBs.
 It is recommended to therefore [download an old version of a full NOOBs]() to get an example.
+
+### Where can I find older versions of NOOBs?
+You can find a lot of downloads at https://downloads.raspberrypi.org/
