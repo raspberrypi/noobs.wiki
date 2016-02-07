@@ -134,7 +134,7 @@ sudo dd if=/dev/zero of=/dev/sdx bs=512 conv=fsync seek=1 count=19
 ```
 
 
-To [mount the first partition](https://github.com/raspberrypi/noobs/issues/307#issuecomment-180985167) via GUI you need to [rename it from `RECOVERY` to something else](https://askubuntu.com/questions/276911/how-to-rename-partitions). Otherwise its hidden.
+To [mount the first partition](https://github.com/raspberrypi/noobs/issues/293#issuecomment-161753230) via GUI you need to [rename it from `RECOVERY` to something else](https://askubuntu.com/questions/276911/how-to-rename-partitions). Otherwise its hidden.
 
 ## Other resources:
 * https://downloads.raspberrypi.org/osmc_pi1/os.json (only compatible with Pi1)
