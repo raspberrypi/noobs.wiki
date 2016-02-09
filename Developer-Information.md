@@ -26,6 +26,9 @@ You can press `ctrl + alt + F2` to get a rescue shell. Press `ctrl + alt + F1` t
 Login: `root`, `raspberry`. The current path is not displayed and tools like nano are missing.
 Use `pwd` and `cat` instead.
 
+### Can I get a debug log out of Noobs like dmesg?
+Yes you can. Enter `dmesg` in the rescue shell (see above).
+
 ### Can I resize the partitions?
 Yes you can. NOOBs will only look for the correct `mmcblkpX` number. By default all partitions get the same amount of available disk space.
 
