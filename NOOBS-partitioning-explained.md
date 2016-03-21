@@ -87,6 +87,22 @@ If instead we were installing Raspbian *and* ArchLinux then we might end up with
 | | 8 | ext4 | root1 | Raspbian root filesystem |
 | 3 | | ext4 | SETTINGS | NOOBS settings |
 
+## Update for NOOBS v1.5 and later
+
+To accommodate Win10IoT, the partition layout has changed from v1.5 onwards. Instead of the SETTINGS partition being fixed on the 3rd primary partition, it is now located in the first logical partition within the extended partition. This would change the above layout as follows:
+
+| Primary partition | Logical partition | Type | Label | Contents |
+| --- | --- | --- | --- | --- |
+| 1 | | FAT | RECOVERY | NOOBS boot files & initramfs, OS recovery images |
+| 2 | | extended | | Any logical partitions |
+| | 5 | ext4 | SETTINGS | NOOBS settings |
+| | 6 | FAT | boot | ArchLinux boot files |
+| | 7 | ext4 | root | ArchLinux root filesystem |
+| | 8 | FAT | boot1 | Raspbian boot files |
+| | 9 | ext4 | root1 | Raspbian root filesystem |
+
+Because of this partition change it is not advisable to 'upgrade' the version of NOOBS on an existing SD card from a version prior to v1.5 to one at v1.5 or later.
+
 ## NOOBS bootup ('boot mode')
 
 If the user isn't pressing the Shift key, and (using the information stored on the settings partition) NOOBS detects that only one bootable Operating System has been installed, it automatically boots that Operating System. It does this by reading the settings partition to determine the boot partition for that OS, and then instructs the firmware to "soft-reboot" using the OS's boot partition. This then 'reboots' the firmware and loads start.elf from the specified partition (typically /dev/mmcblk0p5 if only one OS is installed) and then proceeds the same as the standalone boot described at the very top of this page - start.elf loads kernel.img and reads cmdline.txt, and then kernel.img uses the command-line that was passed to it to determine which partition the root filesystem is stored on (typically /dev/mmcblk0p6 if only one OS is installed), and loads the rest of the system from there.
