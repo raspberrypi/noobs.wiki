@@ -129,7 +129,7 @@ $ ls /os/Ubuntu_Mate -l
 See [this issue](https://github.com/raspberrypi/noobs/issues/288) for more information.
 
 ## Kali Linux
-[Kali Linux](https://www.offensive-security.com/kali-linux-arm-images/)follows the same process, but make sure your if you have a Pi 3 that you are connected to the Internet. 
+[Kali Linux](https://www.offensive-security.com/kali-linux-arm-images/) follows the same process, but make sure your if you have a Pi 3 that you are connected to the Internet. 
 
 If you want to the Kali icon, I pulled one off of Google and made it 40x40px. You can get it off this [link](https://drive.google.com/open?id=0BzkOMEjkVTbMRTB5V0o1dWFlcnM)
 
