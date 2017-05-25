@@ -129,8 +129,32 @@ $ ls /os/Ubuntu_Mate -l
 See [this issue](https://github.com/raspberrypi/noobs/issues/288) for more information.
 
 ## Kali Linux
-[Kali Linux](https://www.offensive-security.com/kali-linux-arm-images/) should be able to integrate the same as the Ubuntu Mate image.
-If it works for you, please edit this page and add additional information.
+[Kali Linux](https://www.offensive-security.com/kali-linux-arm-images/)follows the same process, but make sure your if you have a Pi 3 that you are connected to the Internet. 
+
+If you want to the Kali icon, I pulled one off of Google and made it 40x40px. You can get it off this [link](https://drive.google.com/open?id=0BzkOMEjkVTbMRTB5V0o1dWFlcnM)
+
+***BEWARE*** one of the partitions, loop0p2, gave me a lot of trouble. To get around that use:
+```bash
+mount -o loop,ro,noexec,noload /dev/mapper/loop0p2 {wherever you want to mount}
+```
+You will have a read-only version of the filesystem because of the _ro_ option. You can remove it and try again if you need special files you need to add to the root.tar
+
+My os.json file:
+##### os.json
+```json
+{
+    "description": "Kali Linux for RasPi added to NOOBS Bootloader",
+    "kernel": "4.4",
+    "name": "Kali",
+    "release_date": "2017-05-25",
+    "supported_models": [
+        "Pi 2",
+        "Pi 3"
+    ],
+    "url": "https://www.kali.org/",
+    "version": "2017.1"
+}
+```
 
 ## Other resources:
 * https://downloads.raspberrypi.org/osmc_pi1/os.json (only compatible with Pi1)
