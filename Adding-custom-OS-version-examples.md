@@ -31,11 +31,11 @@ sudo kpartx -av ubuntu-mate-15.10.1-desktop-armhf-raspberry-pi-2.img
 # Get the size of the extracted tar archive we create.
 # Note the values for the uncompressed_tarball_size.
 cd /media/$USER/PI_BOOT
-tar -cpf /tmp/boot.tar .
+bsdtar --numeric-owner --format gnutar -cpf /tmp/boot.tar .
 ls /tmp/boot.tar -l --block-size=1MB
 xz -9 -e /tmp/boot.tar 
 cd /media/$USER/PI_ROOT
-sudo tar -cpf /tmp/root.tar . --exclude=proc/* --exclude=sys/* --exclude=dev/pts/*
+sudo bsdtar --numeric-owner --format gnutar --one-file-system -cpf /tmp/root.tar .
 ls /tmp/root.tar -l --block-size=1MB
 xz -9 -e /tmp/root.tar 
 
@@ -64,7 +64,7 @@ mkdir -p /tmp/1 /tmp/2
 mount "$part1" /tmp/1
 mount "$part2" /tmp/2
 
-sed /tmp/1/cmdline.txt -i -e "s|root=/dev/[^ ]*|root=${part2}|"
+sed /tmp/1/cmdline.txt -i -e "s|root=[^ ]*|root=${part2}|"
 sed /tmp/2/etc/fstab -i -e "s|^.* / |${part2}  / |"
 sed /tmp/2/etc/fstab -i -e "s|^.* /boot |${part1}  /boot |"
 
