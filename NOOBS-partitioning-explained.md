@@ -65,17 +65,17 @@ In contrast to the standalone images described earlier (which contain raw partit
 
 ## NOOBS OS installation
 
-For the first example, let's assume that the user is installing just Raspbian. The partitions.json (which can be viewed online [here](http://downloads.raspberrypi.org/raspbian/partitions.json)) then specifies which partitions should be created, how big they should be, and which filesystems they should use. In this example it would create a 60MB FAT partition (`/dev/mmcblk0p5`), format it, and extract the contents of `boot.tar.xz` to it. As the root partition has `want_maximised: true` it would then create an ext4 partition (`/dev/mmcblk0p6`) filling up the _entirety_ of the rest of the extended partition, format it, and extract the contents of `root.tar.xz` to it. This gives us the full partition layout shown in the table earlier. It then runs the `partition_setup.sh` script which mounts these new partitions, and edits files (typically just `cmdline.txt` on the boot partition and `/etc/fstab` on the root partition) to tell Raspbian which partitions it got installed to. This allows Raspbian to adjust itself to being stored on `/dev/mmcblk0p5` and `/dev/mmcblk0p6` instead of `/dev/mmcblk0p1` and `/dev/mmcblk0p2`. And finally it updates the settings partition with details of the OS we just installed.
+For the first example, let's assume that the user is installing just Raspberry Pi OS. The partitions.json (which can be viewed online [here](http://downloads.raspberrypi.org/raspios_armhf/partitions.json)) then specifies which partitions should be created, how big they should be, and which filesystems they should use. In this example it would create a 60MB FAT partition (`/dev/mmcblk0p5`), format it, and extract the contents of `boot.tar.xz` to it. As the root partition has `want_maximised: true` it would then create an ext4 partition (`/dev/mmcblk0p6`) filling up the _entirety_ of the rest of the extended partition, format it, and extract the contents of `root.tar.xz` to it. This gives us the full partition layout shown in the table earlier. It then runs the `partition_setup.sh` script which mounts these new partitions, and edits files (typically just `cmdline.txt` on the boot partition and `/etc/fstab` on the root partition) to tell Raspberry Pi OS which partitions it got installed to. This allows Raspberry Pi OS to adjust itself to being stored on `/dev/mmcblk0p5` and `/dev/mmcblk0p6` instead of `/dev/mmcblk0p1` and `/dev/mmcblk0p2`. And finally it updates the settings partition with details of the OS we just installed.
 
 | Primary partition | Logical partition | Type | Label | Contents |
 | --- | --- | --- | --- | --- |
 | 1 | | FAT | RECOVERY | NOOBS boot files & initramfs, OS recovery images |
 | 2 | | extended | | Any logical partitions |
-| | 5 | FAT | boot | Raspbian boot files |
-| | 6 | ext4 | root | Raspbian root filesystem |
+| | 5 | FAT | boot | Raspberry Pi OS boot files |
+| | 6 | ext4 | root | Raspberry Pi OS root filesystem |
 | 3 | | ext4 | SETTINGS | NOOBS settings |
 
-If instead we were installing Raspbian *and* ArchLinux then we might end up with ArchLinux's boot partition as `/dev/mmcblk0p5`, ArchLinux's root partition as `/dev/mmcblk0p6`, Raspbian's boot partition as `/dev/mmcblk0p7` and Raspbian's root partition as `/dev/mmcblk0p8`. As both Raspbian's and ArchLinux's `partitions.json` file specify one of their partitions as `want_maximised: true` then we'd end up with two small boot partitions and two large-as-possible root partitions. NOOBS never 'wastes' any space on an SD card.
+If instead we were installing Raspberry Pi OS *and* ArchLinux then we might end up with ArchLinux's boot partition as `/dev/mmcblk0p5`, ArchLinux's root partition as `/dev/mmcblk0p6`, Raspberry Pi OS's boot partition as `/dev/mmcblk0p7` and Raspberry Pi OS's root partition as `/dev/mmcblk0p8`. As both Raspberry Pi OS's and ArchLinux's `partitions.json` file specify one of their partitions as `want_maximised: true` then we'd end up with two small boot partitions and two large-as-possible root partitions. NOOBS never 'wastes' any space on an SD card.
 
 | Primary partition | Logical partition | Type | Label | Contents |
 | --- | --- | --- | --- | --- |
@@ -83,8 +83,8 @@ If instead we were installing Raspbian *and* ArchLinux then we might end up with
 | 2 | | extended | | Any logical partitions |
 | | 5 | FAT | boot | ArchLinux boot files |
 | | 6 | ext4 | root | ArchLinux root filesystem |
-| | 7 | FAT | boot1 | Raspbian boot files |
-| | 8 | ext4 | root1 | Raspbian root filesystem |
+| | 7 | FAT | boot1 | Raspberry Pi OS boot files |
+| | 8 | ext4 | root1 | Raspberry Pi OS root filesystem |
 | 3 | | ext4 | SETTINGS | NOOBS settings |
 
 ## Update for NOOBS v1.5 and later
@@ -98,8 +98,8 @@ To accommodate Win10IoT, the partition layout has changed from v1.5 onwards. Ins
 | | 5 | ext4 | SETTINGS | NOOBS settings |
 | | 6 | FAT | boot | ArchLinux boot files |
 | | 7 | ext4 | root | ArchLinux root filesystem |
-| | 8 | FAT | boot1 | Raspbian boot files |
-| | 9 | ext4 | root1 | Raspbian root filesystem |
+| | 8 | FAT | boot1 | Raspberry Pi OS boot files |
+| | 9 | ext4 | root1 | Raspberry Pi OS root filesystem |
 
 Because of this partition change it is not advisable to 'upgrade' the version of NOOBS on an existing SD card from a version prior to v1.5 to one at v1.5 or later.
 
